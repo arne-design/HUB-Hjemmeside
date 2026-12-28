@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Sections from '../components/Sections.astro';
+import { getContent } from '../lib/sanity';
+
+export async function getStaticPaths() {
+  const { settings, pages } = await getContent();
+  if (!pages.some((page) => page.slug === settings.homePage)) {
+    throw new Error('Velg en publisert forside under «Innstillinger» i Sanity.');
+  }
+  return pages.map((page) => ({
+    params: { slug: page.slug === settings.homePage ? undefined : page.slug },
+    props: { page, settings },
+  }));
+}
+const { page, settings } = Astro.props;
+---
+<Layout page={page} settings={settings}>
+  <Sections sections={page.sections ?? []} home={settings.homePage} pageTitle={page.title} />
+</Layout>

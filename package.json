@@ -1,0 +1,26 @@
+{
+  "name": "nordic-hub-web",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
+    "astro": "^7.5.3",
+    "astro-portabletext": "^1.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@portabletext/types": "^4.0.3",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

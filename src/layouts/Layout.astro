@@ -1,0 +1,53 @@
+---
+import { PortableText } from 'astro-portabletext';
+import { imageUrl, linkHref } from '../lib/sanity';
+import type { Page, Settings } from '../lib/types';
+import '../styles/global.css';
+
+interface Props {
+  page: Page;
+  settings: Settings;
+}
+const { page, settings } = Astro.props;
+const isHome = page.slug === settings.homePage;
+const title = isHome ? settings.title : `${page.title} | ${settings.title}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta property="og:title" content={title} />
+    {page.description && <meta name="description" content={page.description} />}
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={import.meta.env.BASE_URL}>
+          {settings.logo?.asset
+            ? <img src={imageUrl(settings.logo, 400)} alt={settings.title} />
+            : settings.title}
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {settings.menu?.map((link) => {
+              const href = linkHref(link, settings.homePage);
+              return href && (
+                <li>
+                  <a href={href} aria-current={link.page === page.slug ? 'page' : undefined}>{link.label}</a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="content"><slot /></main>
+    {settings.footer && (
+      <footer class="site-footer"><div class="wrap"><PortableText value={settings.footer} /></div></footer>
+    )}
+  </body>
+</html>

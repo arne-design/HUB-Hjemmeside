@@ -1,0 +1,24 @@
+---
+import { imageUrl } from '../lib/sanity';
+import type { SanityImage } from '../lib/types';
+
+interface Props {
+  image: SanityImage;
+  sizes?: string;
+  /** Høyde delt på bredde. Uten denne beholdes bildets eget format. */
+  ratio?: number;
+  eager?: boolean;
+}
+const { image, sizes = '100vw', ratio, eager = false } = Astro.props;
+const src = (w: number) => imageUrl(image, w, ratio ? Math.round(w * ratio) : undefined);
+const [, width, height] = image.asset._ref.match(/-(\d+)x(\d+)-/)?.map(Number) ?? [];
+---
+<img
+  src={src(1200)}
+  srcset={[480, 800, 1200, 1800, 2400].map((w) => `${src(w)} ${w}w`).join(', ')}
+  sizes={sizes}
+  width={ratio ? 1200 : width}
+  height={ratio ? Math.round(1200 * ratio) : height}
+  alt={image.alt ?? ''}
+  loading={eager ? 'eager' : 'lazy'}
+/>

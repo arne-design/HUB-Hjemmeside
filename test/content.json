@@ -1,0 +1,24 @@
+{
+  "settings": {
+    "title": "Testside", "homePage": "home",
+    "menu": [
+      { "_key": "a", "label": "Home", "page": "home" },
+      { "_key": "b", "label": "About", "page": "about" },
+      { "_key": "c", "label": "External", "url": "https://example.com" }
+    ],
+    "footer": [{ "_type": "block", "_key": "f", "style": "normal", "markDefs": [], "children": [{ "_type": "span", "_key": "s", "text": "Footer", "marks": [] }] }]
+  },
+  "pages": [
+    { "title": "Home", "slug": "home", "description": "Test", "sections": [
+      { "_type": "hero", "_key": "1", "heading": "Test heading", "text": "Intro", "link": { "label": "Read more", "page": "about" } },
+      { "_type": "imageText", "_key": "2", "heading": "Image and text", "imageSide": "right", "image": { "asset": { "_ref": "image-abc123-1600x900-jpg" }, "alt": "Alt text" },
+        "body": [{ "_type": "block", "_key": "b", "style": "normal", "markDefs": [{ "_key": "l", "_type": "link", "href": "https://example.com" }], "children": [{ "_type": "span", "_key": "s", "text": "Linked", "marks": ["l"] }] }] },
+      { "_type": "cards", "_key": "3", "heading": "Cards", "items": [{ "_key": "x", "heading": "One", "text": "Text" }, { "_key": "y", "heading": "Two" }] },
+      { "_type": "video", "_key": "4", "heading": "Video", "url": "https://www.youtube.com/watch?v=aaaaaaaaaaa" }
+    ] },
+    { "title": "About", "slug": "about", "sections": [
+      { "_type": "textSection", "_key": "1", "background": "tinted", "body": [{ "_type": "block", "_key": "b", "style": "h2", "markDefs": [], "children": [{ "_type": "span", "_key": "s", "text": "Subheading", "marks": [] }] }] },
+      { "_type": "gallery", "_key": "2", "images": [{ "_key": "i", "asset": { "_ref": "image-abc123-1600x900-jpg" } }] }
+    ] }
+  ]
+}
