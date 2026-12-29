@@ -32,19 +32,19 @@ a { color: var(--link); }
 .page-title { margin-block: 2.5rem; }
 .section { margin-block: 2rem; }
 .section .wrap > img { width: 100%; }
-.prose > * { max-width: 65ch; margin-inline: auto; }
+.prose > * { max-width: 42rem; margin-inline: auto; }
 .prose :is(h2, h3) { margin-block: 2rem .5rem; }
 .prose p { margin-block: 0 1rem; }
-blockquote { margin-block: 2.5rem; font: italic 500 clamp(1.2rem, 2.5vw, 1.5rem)/1.7 var(--font-heading); text-align: center; color: var(--quote); }
+.prose blockquote { max-width: 55rem; margin-block: 2.5rem; font: italic 500 clamp(1.2rem, 2.5vw, 1.5rem)/1.7 var(--font-heading); text-align: center; color: var(--quote); }
 .button { display: inline-block; padding: .7rem 1.4rem; background: var(--quote); color: #fff; text-decoration: none; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 3rem 2rem; margin: 0; padding: 0; list-style: none; }
 .cards.few { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 3rem; }
-.cards img { width: min(100%, 16rem); margin-inline: auto; }
-.cards.few img { width: min(100%, 28rem); }
+.cards img { width: min(100%, 16rem); aspect-ratio: 1; object-fit: contain; margin-inline: auto; }
+.cards.few img { width: min(100%, 28rem); aspect-ratio: 6 / 5; }
 .cards h3 { margin-block: 1.25rem .75rem; text-align: center; }
 .cards p { margin-block: 0 1rem; }
-.cards li ul { padding-left: 1.25rem; }
+.cards li ul { margin-block: 0 1rem; padding-left: 1.25rem; list-style: disc; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2rem; align-items: center; }
 .video { display: block; width: min(100%, 48rem); margin-inline: auto; aspect-ratio: 16 / 9; border: 0; }
 .site-footer { padding-block: 1.5rem; font-size: .875rem; text-align: center; }
