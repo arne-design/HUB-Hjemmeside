@@ -14,8 +14,11 @@ export async function getStaticPaths() {
   }));
 }
 const { page, settings } = Astro.props;
+const heading = page.heading ?? page.title;
+// På forsiden vises det som står før første komma, større enn resten.
+const [, lead, rest] = (page.slug === settings.homePage && heading.match(/^([^,]+,)\s+(.+)$/)) || [];
 ---
 <Layout page={page} settings={settings}>
-  <div class="masthead"><h1 class="wrap">{page.heading ?? page.title}</h1></div>
+  <div class="masthead">{lead ? <h1 class="wrap lead"><span>{lead}</span> {rest}</h1> : <h1 class="wrap">{heading}</h1>}</div>
   <Sections sections={page.sections ?? []} home={settings.homePage} />
 </Layout>
