@@ -63,10 +63,14 @@ export function linkHref(link: Link | undefined, home?: string) {
   return link?.url;
 }
 
+export function youtubeId(url: string) {
+  return url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/)?.[1];
+}
+
 /** Gjør en vanlig YouTube- eller Vimeo-lenke om til en adresse som kan bygges inn. */
 export function embedUrl(url: string) {
-  const youtube = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
-  if (youtube) return `https://www.youtube-nocookie.com/embed/${youtube[1]}`;
+  const youtube = youtubeId(url);
+  if (youtube) return `https://www.youtube-nocookie.com/embed/${youtube}`;
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   return vimeo ? `https://player.vimeo.com/video/${vimeo[1]}` : undefined;
 }

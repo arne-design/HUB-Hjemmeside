@@ -1,6 +1,7 @@
 ---
 import { PortableText } from 'astro-portabletext';
 import Picture from './Picture.astro';
+import Videos from './Videos.astro';
 import { embedUrl, linkHref } from '../lib/sanity';
 import type { Section } from '../lib/types';
 
@@ -91,6 +92,7 @@ const { sections, home } = Astro.props;
       </section>
     );
   }
+  if (s._type === 'videos') return <Videos section={s} home={home} />;
   if (s._type === 'video') {
     const src = embedUrl(s.url);
     return (

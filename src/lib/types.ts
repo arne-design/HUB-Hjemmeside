@@ -36,7 +36,13 @@ export type Section =
       items?: { _key: string; heading: string; body?: PortableTextBlock[]; image?: SanityImage; link?: Link }[];
     })
   | (Base & { _type: 'gallery'; heading?: string; images?: (SanityImage & { _key: string })[] })
-  | (Base & { _type: 'video'; heading?: string; url: string });
+  | (Base & { _type: 'video'; heading?: string; url: string })
+  | (Base & {
+      _type: 'videos';
+      heading?: string;
+      link?: Link;
+      items?: { _key: string; title: string; url: string; duration?: string; description?: string }[];
+    });
 
 export interface Page {
   title: string;

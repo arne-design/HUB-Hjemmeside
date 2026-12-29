@@ -65,6 +65,22 @@ blockquote { margin: 0 0 2.5rem; font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-h
 .gallery { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .gallery img { flex: var(--ratio) 1 calc(var(--ratio) * 18rem); }
 .video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 2.25rem 2rem; margin: 0; padding: 0; list-style: none; }
+.videos + .button { margin-top: 2.5rem; }
+.videos a { display: block; text-decoration: none; }
+.videos a:hover h3 { text-decoration: underline; }
+.videos h3 { margin-top: .9rem; }
+.videos p { margin: .35rem 0 0; }
+.thumb { position: relative; display: block; background: var(--green); }
+.thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.thumb svg { position: absolute; inset: 0; margin: auto; width: 3.5rem; fill: var(--green); }
+.thumb path { fill: var(--gold); }
+.videos a:hover circle { fill: var(--green-mid); }
+.duration { position: absolute; right: .5rem; bottom: .5rem; padding: .1rem .45rem; font-size: .875rem; font-weight: 600; background: var(--green); color: var(--on-green); }
+.player { width: min(100vw - 2rem, 70rem, (100vh - 7rem) * 16 / 9); padding: 0; border: 0; background: var(--green); }
+.player::backdrop { background: rgb(0 20 16 / .85); }
+.player button { display: block; margin-left: auto; padding: .7rem 1.25rem; font: inherit; font-weight: 600; background: none; border: 0; color: var(--on-green); cursor: pointer; }
+.player button:hover { color: var(--gold); }
 .site-footer { padding-block: 2rem; font-size: .9375rem; }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--gold); }

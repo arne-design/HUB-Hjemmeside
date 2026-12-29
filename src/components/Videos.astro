@@ -1,0 +1,64 @@
+---
+import { linkHref, youtubeId } from '../lib/sanity';
+import type { Section } from '../lib/types';
+
+interface Props {
+  section: Extract<Section, { _type: 'videos' }>;
+  home?: string;
+}
+const { section, home } = Astro.props;
+const href = linkHref(section.link, home);
+const items = (section.items ?? []).flatMap((item) => {
+  const id = youtubeId(item.url);
+  return id ? [{ ...item, id }] : [];
+});
+---
+<section class="section">
+  <div class="wrap">
+    {section.heading && <h2>{section.heading}</h2>}
+    <ul class="videos">
+      {items.map((item) => (
+        <li>
+          {/* Uten JavaScript åpner lenken videoen på YouTube. */}
+          <a href={`https://www.youtube.com/watch?v=${item.id}`} data-video={item.id}>
+            <span class="thumb">
+              <img src={`https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`} width="480" height="360" alt="" loading="lazy" />
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" /><path d="M25 19v26l22-13z" /></svg>
+              {item.duration && <span class="duration">{item.duration}</span>}
+            </span>
+            <h3>{item.title}</h3>
+          </a>
+          {item.description && <p>{item.description}</p>}
+        </li>
+      ))}
+    </ul>
+    {href && <a class="button" href={href}>{section.link!.label}</a>}
+  </div>
+</section>
+
+<script>
+  const dialog = document.createElement('dialog');
+  dialog.className = 'player';
+  dialog.innerHTML = '<form method="dialog"><button aria-label="Close video">Close</button></form><div></div>';
+  document.body.append(dialog);
+  const stage = dialog.querySelector('div')!;
+
+  // Videoen lastes først når noen trykker på den, og fjernes når vinduet lukkes.
+  dialog.addEventListener('close', () => stage.replaceChildren());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  document.querySelectorAll<HTMLAnchorElement>('a[data-video]').forEach((a) =>
+    a.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.className = 'video';
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.title = a.querySelector('h3')!.textContent!;
+      frame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`;
+      stage.replaceChildren(frame);
+      dialog.showModal();
+    }),
+  );
+</script>

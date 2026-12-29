@@ -196,4 +196,44 @@ export const objects = [
     ],
     preview: { select: { title: 'heading', subtitle: 'url' } },
   }),
+  defineType({
+    name: 'videos',
+    title: 'Videooversikt',
+    type: 'object',
+    fields: [
+      heading,
+      defineField({
+        name: 'items',
+        title: 'Videoer',
+        type: 'array',
+        of: [
+          defineArrayMember({
+            name: 'videoItem',
+            title: 'Video',
+            type: 'object',
+            fields: [
+              defineField({ name: 'title', title: 'Tittel', type: 'string', validation: (rule) => rule.required() }),
+              defineField({
+                name: 'url',
+                title: 'Lenke til YouTube',
+                description: 'Bildet hentes automatisk fra YouTube.',
+                type: 'url',
+                validation: (rule) =>
+                  rule.required().custom((value?: string) =>
+                    !value || /youtu\.be\/|youtube\.com\/(watch|embed|shorts|live)/.test(value)
+                      ? true
+                      : 'Lim inn lenken til én video på YouTube',
+                  ),
+              }),
+              defineField({ name: 'duration', title: 'Varighet', description: 'For eksempel 2:44', type: 'string' }),
+              defineField({ name: 'description', title: 'Kort beskrivelse', type: 'text', rows: 2 }),
+            ],
+            preview: { select: { title: 'title', subtitle: 'duration' } },
+          }),
+        ],
+      }),
+      link,
+    ],
+    preview: { select: { title: 'heading' }, prepare: (v) => ({ ...v, subtitle: 'Videooversikt' }) },
+  }),
 ];

@@ -33,7 +33,7 @@ export const documents = [
         title: 'Innhold på siden',
         description: 'Dra for å endre rekkefølgen.',
         type: 'array',
-        of: ['textSection', 'imageSection', 'imageText', 'cards', 'gallery', 'video'].map((type) =>
+        of: ['textSection', 'imageSection', 'imageText', 'cards', 'gallery', 'video', 'videos'].map((type) =>
           defineArrayMember({ type }),
         ),
       }),
