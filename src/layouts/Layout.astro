@@ -24,7 +24,7 @@ const title = isHome ? settings.title : `${page.title} | ${settings.title}`;
     {page.description && <meta name="description" content={page.description} />}
     {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
   </head>
-  <body class:list={[{ home: isHome }]}>
+  <body>
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
