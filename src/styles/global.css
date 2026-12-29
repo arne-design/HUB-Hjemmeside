@@ -83,5 +83,10 @@ blockquote { margin: 0 0 2.5rem; font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-h
   .chapters > h2 + p { margin-top: 0; }
   .chapters > p + h2 + p { margin-top: 2.5rem; }
   .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+  /* Sitater kan også være punkter i en liste i Sanity; de vises likt. */
   .quotes blockquote { margin: 0; padding-top: 1.5rem; border-top: 3px solid var(--gold); }
 }
+
+.quotes ul,
+.quotes ol { display: contents; }
+.quotes li { display: block; margin: 0; padding: 0; }
