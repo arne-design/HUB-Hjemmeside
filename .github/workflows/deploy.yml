@@ -3,7 +3,10 @@ name: Publiser nettsiden
 on:
   push:
     branches: [main]
-  # Sendes av Sanity når innhold publiseres.
+  # Henter nytt innhold fra Sanity hver halvtime.
+  schedule:
+    - cron: '7,37 * * * *'
+  # Kan sendes av Sanity for å oppdatere med en gang (se README.md).
   repository_dispatch:
     types: [sanity-publish]
   workflow_dispatch:
@@ -19,8 +22,6 @@ concurrency:
 
 jobs:
   deploy:
-    # Kjører først når prosjekt-ID-en er lagt inn (se README.md).
-    if: vars.SANITY_PROJECT_ID != ''
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -41,13 +42,13 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          PUBLIC_SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
+          PUBLIC_SANITY_PROJECT_ID: bqbfi1lb
           PUBLIC_SANITY_DATASET: production
       - name: Bygg redigeringsverktøyet til /studio/
         working-directory: studio
         run: npm ci && npm run build -- ../dist/studio
         env:
-          SANITY_STUDIO_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
+          SANITY_STUDIO_PROJECT_ID: bqbfi1lb
           SANITY_STUDIO_DATASET: production
           SANITY_STUDIO_BASE_PATH: ${{ steps.pages.outputs.base_path }}/studio
       - uses: actions/upload-pages-artifact@v3

@@ -18,8 +18,8 @@ interface Base {
   _key: string;
 }
 export type Section =
-  | (Base & { _type: 'hero'; heading: string; text?: string; image?: SanityImage; link?: Link })
-  | (Base & { _type: 'textSection'; body: PortableTextBlock[]; background?: 'plain' | 'tinted' })
+  | (Base & { _type: 'imageSection'; image?: SanityImage })
+  | (Base & { _type: 'textSection'; body: PortableTextBlock[] })
   | (Base & {
       _type: 'imageText';
       heading?: string;
@@ -31,13 +31,15 @@ export type Section =
   | (Base & {
       _type: 'cards';
       heading?: string;
-      items?: { _key: string; heading: string; text?: string; image?: SanityImage; link?: Link }[];
+      items?: { _key: string; heading: string; body?: PortableTextBlock[]; image?: SanityImage; link?: Link }[];
     })
   | (Base & { _type: 'gallery'; heading?: string; images?: (SanityImage & { _key: string })[] })
   | (Base & { _type: 'video'; heading?: string; url: string });
 
 export interface Page {
   title: string;
+  /** Overskriften øverst på siden, når den er en annen enn tittelen. */
+  heading?: string;
   slug: string;
   description?: string;
   sections?: Section[];

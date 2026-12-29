@@ -8,6 +8,12 @@ export const documents = [
     fields: [
       defineField({ name: 'title', title: 'Tittel', type: 'string', validation: (rule) => rule.required() }),
       defineField({
+        name: 'heading',
+        title: 'Overskrift på siden',
+        description: 'Fyll ut bare hvis overskriften skal være en annen enn tittelen.',
+        type: 'string',
+      }),
+      defineField({
         name: 'slug',
         title: 'Nettadresse',
         description: 'Siste del av adressen, for eksempel «om-oss».',
@@ -27,7 +33,7 @@ export const documents = [
         title: 'Innhold på siden',
         description: 'Dra for å endre rekkefølgen.',
         type: 'array',
-        of: ['hero', 'textSection', 'imageText', 'cards', 'gallery', 'video'].map((type) =>
+        of: ['textSection', 'imageSection', 'imageText', 'cards', 'gallery', 'video'].map((type) =>
           defineArrayMember({ type }),
         ),
       }),

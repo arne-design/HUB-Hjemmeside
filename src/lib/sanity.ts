@@ -12,7 +12,7 @@ const QUERY = `{
     title, logo, footer, "homePage": homePage->slug.current, menu[]{ _key, ...${LINK} }
   },
   "pages": *[_type == "page" && defined(slug.current)]{
-    title, description, "slug": slug.current,
+    title, heading, description, "slug": slug.current,
     sections[]{
       ...,
       link ${LINK},
@@ -45,12 +45,13 @@ export function getContent() {
   return (content ??= load());
 }
 
-export function imageUrl(image: SanityImage, width: number, height?: number) {
-  const url = createImageUrlBuilder({ projectId: projectId || 'test', dataset })
+export function imageUrl(image: SanityImage, width: number) {
+  return createImageUrlBuilder({ projectId: projectId || 'test', dataset })
     .image(image)
     .width(width)
-    .auto('format');
-  return (height ? url.height(height).fit('crop') : url.fit('max')).url();
+    .fit('max')
+    .auto('format')
+    .url();
 }
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

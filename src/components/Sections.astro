@@ -7,31 +7,20 @@ import type { Section } from '../lib/types';
 interface Props {
   sections: Section[];
   home?: string;
-  pageTitle: string;
 }
-const { sections, home, pageTitle } = Astro.props;
-const hasHero = sections.some((s) => s._type === 'hero');
-const firstHero = sections.findIndex((s) => s._type === 'hero');
+const { sections, home } = Astro.props;
 ---
-{!hasHero && <h1 class="wrap page-title">{pageTitle}</h1>}
 {sections.map((s, i) => {
-  if (s._type === 'hero') {
-    const Heading = i === firstHero ? 'h1' : 'h2';
-    const href = linkHref(s.link, home);
-    return (
-      <section class:list={['hero', { 'has-image': s.image?.asset }]}>
-        {s.image?.asset && <Picture image={s.image} eager={i === 0} />}
-        <div class="wrap">
-          <Heading>{s.heading}</Heading>
-          {s.text && <p>{s.text}</p>}
-          {href && <a class="button" href={href}>{s.link!.label}</a>}
-        </div>
+  if (s._type === 'imageSection') {
+    return s.image?.asset && (
+      <section class="section">
+        <div class="wrap"><Picture image={s.image} sizes="(min-width: 75rem) 70rem, 100vw" eager={i === 0} /></div>
       </section>
     );
   }
   if (s._type === 'textSection') {
     return (
-      <section class:list={['section', { tinted: s.background === 'tinted' }]}>
+      <section class="section">
         <div class="wrap prose"><PortableText value={s.body ?? []} /></div>
       </section>
     );
@@ -56,14 +45,14 @@ const firstHero = sections.findIndex((s) => s._type === 'hero');
       <section class="section">
         <div class="wrap">
           {s.heading && <h2>{s.heading}</h2>}
-          <ul class="grid">
+          <ul class:list={['cards', { few: (s.items?.length ?? 0) < 3 }]}>
             {s.items?.map((item) => {
               const href = linkHref(item.link, home);
               return (
                 <li>
-                  {item.image?.asset && <Picture image={item.image} ratio={2 / 3} sizes="(min-width: 48rem) 33vw, 100vw" />}
+                  {item.image?.asset && <Picture image={item.image} sizes="(min-width: 48rem) 50vw, 100vw" />}
                   <h3>{item.heading}</h3>
-                  {item.text && <p>{item.text}</p>}
+                  <PortableText value={item.body ?? []} />
                   {href && <a href={href}>{item.link!.label}</a>}
                 </li>
               );
@@ -78,9 +67,9 @@ const firstHero = sections.findIndex((s) => s._type === 'hero');
       <section class="section">
         <div class="wrap">
           {s.heading && <h2>{s.heading}</h2>}
-          <div class="grid">
+          <div class="gallery">
             {s.images?.filter((image) => image.asset).map((image) => (
-              <Picture image={image} ratio={2 / 3} sizes="(min-width: 48rem) 33vw, 100vw" />
+              <Picture image={image} sizes="(min-width: 48rem) 50vw, 100vw" />
             ))}
           </div>
         </div>

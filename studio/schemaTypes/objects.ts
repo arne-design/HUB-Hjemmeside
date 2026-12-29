@@ -78,16 +78,11 @@ export const objects = [
     ],
   }),
   defineType({
-    name: 'hero',
-    title: 'Toppfelt',
+    name: 'imageSection',
+    title: 'Bilde',
     type: 'object',
-    fields: [
-      defineField({ ...heading, validation: (rule) => rule.required() }),
-      defineField({ name: 'text', title: 'Tekst', type: 'text', rows: 3 }),
-      image,
-      link,
-    ],
-    preview: { select: { title: 'heading', media: 'image' }, prepare: (v) => ({ ...v, subtitle: 'Toppfelt' }) },
+    fields: [image],
+    preview: { select: { title: 'image.alt', media: 'image' }, prepare: (v) => ({ ...v, subtitle: 'Bilde' }) },
   }),
   defineType({
     name: 'textSection',
@@ -95,19 +90,6 @@ export const objects = [
     type: 'object',
     fields: [
       defineField({ name: 'body', title: 'Tekst', type: 'richText' }),
-      defineField({
-        name: 'background',
-        title: 'Bakgrunn',
-        type: 'string',
-        initialValue: 'plain',
-        options: {
-          layout: 'radio',
-          list: [
-            { title: 'Hvit', value: 'plain' },
-            { title: 'Farget', value: 'tinted' },
-          ],
-        },
-      }),
     ],
     preview: { select: { title: 'body' }, prepare: ({ title }) => ({ title, subtitle: 'Tekst' }) },
   }),
@@ -138,22 +120,22 @@ export const objects = [
   }),
   defineType({
     name: 'cards',
-    title: 'Kort',
+    title: 'Kolonner',
     type: 'object',
     fields: [
       heading,
       defineField({
         name: 'items',
-        title: 'Kort',
+        title: 'Kolonner',
         type: 'array',
         of: [
           defineArrayMember({
             name: 'card',
-            title: 'Kort',
+            title: 'Kolonne',
             type: 'object',
             fields: [
               defineField({ ...heading, validation: (rule) => rule.required() }),
-              defineField({ name: 'text', title: 'Tekst', type: 'text', rows: 3 }),
+              defineField({ name: 'body', title: 'Tekst', type: 'richText' }),
               image,
               link,
             ],
@@ -162,7 +144,7 @@ export const objects = [
         ],
       }),
     ],
-    preview: { select: { title: 'heading' }, prepare: (v) => ({ ...v, subtitle: 'Kort' }) },
+    preview: { select: { title: 'heading' }, prepare: (v) => ({ ...v, subtitle: 'Kolonner' }) },
   }),
   defineType({
     name: 'gallery',
