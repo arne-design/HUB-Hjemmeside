@@ -16,6 +16,6 @@ export async function getStaticPaths() {
 const { page, settings } = Astro.props;
 ---
 <Layout page={page} settings={settings}>
-  <h1 class="wrap page-title">{page.heading ?? page.title}</h1>
+  <div class="masthead"><h1 class="wrap">{page.heading ?? page.title}</h1></div>
   <Sections sections={page.sections ?? []} home={settings.homePage} />
 </Layout>

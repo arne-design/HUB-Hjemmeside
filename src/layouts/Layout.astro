@@ -29,8 +29,9 @@ const title = isHome ? settings.title : `${page.title} | ${settings.title}`;
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href={import.meta.env.BASE_URL}>
-          {settings.logo?.asset && <img src={imageUrl(settings.logo, 400)} alt="" />}
-          <span>{settings.title}</span>
+          {settings.logo?.asset
+            ? <img src={imageUrl(settings.logo, 600)} alt={settings.title} />
+            : settings.title}
         </a>
         <nav aria-label="Main">
           <ul>

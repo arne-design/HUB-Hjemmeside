@@ -13,15 +13,23 @@ const { sections, home } = Astro.props;
 {sections.map((s, i) => {
   if (s._type === 'imageSection') {
     return s.image?.asset && (
-      <section class="section">
-        <div class="wrap"><Picture image={s.image} sizes="(min-width: 75rem) 70rem, 100vw" eager={i === 0} /></div>
+      <section class:list={[i === 0 ? 'cover' : 'section wrap']}>
+        <Picture image={s.image} sizes={i === 0 ? '100vw' : '(min-width: 77.5rem) 75rem, 100vw'} eager={i === 0} />
       </section>
     );
   }
   if (s._type === 'textSection') {
+    const styles = new Set(s.body?.map((block) => block.style));
     return (
       <section class="section">
-        <div class="wrap prose"><PortableText value={s.body ?? []} /></div>
+        <div
+          class:list={['wrap', 'prose', {
+            quotes: styles.size === 1 && styles.has('blockquote'),
+            chapters: styles.has('h2'),
+          }]}
+        >
+          <PortableText value={s.body ?? []} />
+        </div>
       </section>
     );
   }
@@ -41,6 +49,7 @@ const { sections, home } = Astro.props;
     );
   }
   if (s._type === 'cards') {
+    const sectionHref = linkHref(s.link, home);
     return (
       <section class="section">
         <div class="wrap">
@@ -52,12 +61,13 @@ const { sections, home } = Astro.props;
                 <li>
                   {item.image?.asset && <Picture image={item.image} sizes="(min-width: 48rem) 50vw, 100vw" />}
                   <h3>{item.heading}</h3>
-                  <PortableText value={item.body ?? []} />
+                  <div><PortableText value={item.body ?? []} /></div>
                   {href && <a href={href}>{item.link!.label}</a>}
                 </li>
               );
             })}
           </ul>
+          {sectionHref && <a class="button" href={sectionHref}>{s.link!.label}</a>}
         </div>
       </section>
     );
@@ -69,7 +79,7 @@ const { sections, home } = Astro.props;
           {s.heading && <h2>{s.heading}</h2>}
           <div class="gallery">
             {s.images?.filter((image) => image.asset).map((image) => (
-              <Picture image={image} sizes="(min-width: 48rem) 50vw, 100vw" />
+              <Picture image={image} sizes="(min-width: 48rem) 60vw, 100vw" justified />
             ))}
           </div>
         </div>

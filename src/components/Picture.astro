@@ -6,8 +6,10 @@ interface Props {
   image: SanityImage;
   sizes?: string;
   eager?: boolean;
+  /** Gir bildet plass etter formatet sitt, slik at bilder på samme rad blir like høye. */
+  justified?: boolean;
 }
-const { image, sizes = '100vw', eager = false } = Astro.props;
+const { image, sizes = '100vw', eager = false, justified = false } = Astro.props;
 const src = (w: number) => imageUrl(image, w);
 const [, width, height] = image.asset._ref.match(/-(\d+)x(\d+)-/)?.map(Number) ?? [];
 // Bildet skaleres aldri opp, så bredder over originalen tas ikke med.
@@ -20,5 +22,10 @@ const widths = [480, 800, 1200, 1800].filter((w) => w < width).concat(width);
   width={width}
   height={height}
   alt={image.alt ?? ''}
+  style={{
+    '--ratio': justified ? width / height : undefined,
+    // Fokuspunktet fra Sanity holdes synlig når bildet beskjæres.
+    'object-position': image.hotspot && `${image.hotspot.x * 100}% ${image.hotspot.y * 100}%`,
+  }}
   loading={eager ? 'eager' : 'lazy'}
 />

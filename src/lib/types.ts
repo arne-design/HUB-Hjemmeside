@@ -31,6 +31,7 @@ export type Section =
   | (Base & {
       _type: 'cards';
       heading?: string;
+      link?: Link;
       items?: { _key: string; heading: string; body?: PortableTextBlock[]; image?: SanityImage; link?: Link }[];
     })
   | (Base & { _type: 'gallery'; heading?: string; images?: (SanityImage & { _key: string })[] })

@@ -46,7 +46,7 @@ export const documents = [
     type: 'document',
     fields: [
       defineField({ name: 'title', title: 'Nettstedets navn', type: 'string', validation: (rule) => rule.required() }),
-      defineField({ name: 'logo', title: 'Logo', type: 'image' }),
+      defineField({ name: 'logo', title: 'Logo', type: 'image', options: { hotspot: true } }),
       defineField({
         name: 'homePage',
         title: 'Forside',

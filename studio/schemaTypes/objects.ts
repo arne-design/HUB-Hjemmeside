@@ -151,6 +151,7 @@ export const objects = [
           }),
         ],
       }),
+      link,
     ],
     preview: { select: { title: 'heading' }, prepare: (v) => ({ ...v, subtitle: 'Kolonner' }) },
   }),
