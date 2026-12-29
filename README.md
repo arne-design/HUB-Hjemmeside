@@ -21,6 +21,6 @@ Test uten Sanity-prosjekt: `CONTENT_FILE=test/content.json npm run build`
 
 1. Velg «GitHub Actions» som kilde under Settings → Pages.
 2. Legg inn variabelen `SANITY_PROJECT_ID` under Settings → Secrets and variables → Actions → Variables.
-3. Publiser redigeringsverktøyet med `npm run deploy` i `studio/`.
+3. Tillat nettsidens adresse under API → CORS origins i Sanity, med «Allow credentials». Redigeringsverktøyet ligger på `/studio/`.
 4. Lag en webhook i Sanity som sender `POST` til `https://api.github.com/repos/<eier>/<repo>/dispatches`
    med innholdet `{"event_type": "sanity-publish"}`. Da oppdateres nettsiden når noen trykker «Publish».

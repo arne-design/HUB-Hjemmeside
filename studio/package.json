@@ -3,8 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "sanity dev",
-    "build": "sanity build",
-    "deploy": "sanity deploy"
+    "build": "sanity build"
   },
   "dependencies": {
     "react": "^19.3.1",
