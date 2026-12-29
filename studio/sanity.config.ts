@@ -6,7 +6,6 @@ export default defineConfig({
   title: 'The Nordic HUB',
   projectId: process.env.SANITY_STUDIO_PROJECT_ID!,
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
-  basePath: process.env.SANITY_STUDIO_BASE_PATH || '/',
   plugins: [
     structureTool({
       structure: (S) =>
