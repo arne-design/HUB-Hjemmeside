@@ -84,7 +84,7 @@ blockquote { margin: 0 0 2.5rem; font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-h
 .player::backdrop { background: rgb(0 20 16 / .85); }
 .player button { display: block; margin-left: auto; padding: .7rem 1.25rem; font: inherit; font-weight: 600; background: none; border: 0; color: var(--on-green); cursor: pointer; }
 .player button:hover { color: var(--gold); }
-.site-footer { padding-block: 2rem; font-size: .9375rem; }
+.site-footer { padding-block: 1.075rem; font-size: .9375rem; }
 .site-footer p { margin: 0; }
 .site-footer a { color: var(--gold); }
 
