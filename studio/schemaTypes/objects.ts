@@ -1,5 +1,10 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
+/** Forhåndsvisningen i Studio krever ren tekst som tittel. */
+function plainText(blocks?: { children?: { text?: string }[] }[]) {
+  return blocks?.map((block) => block.children?.map((span) => span.text).join('')).join(' ');
+}
+
 const heading = defineField({ name: 'heading', title: 'Overskrift', type: 'string' });
 const link = defineField({ name: 'link', title: 'Knapp eller lenke', type: 'link' });
 const image = defineField({ name: 'image', title: 'Bilde', type: 'picture' });
@@ -91,7 +96,10 @@ export const objects = [
     fields: [
       defineField({ name: 'body', title: 'Tekst', type: 'richText' }),
     ],
-    preview: { select: { title: 'body' }, prepare: ({ title }) => ({ title, subtitle: 'Tekst' }) },
+    preview: {
+      select: { body: 'body' },
+      prepare: ({ body }) => ({ title: plainText(body), subtitle: 'Tekst' }),
+    },
   }),
   defineType({
     name: 'imageText',
