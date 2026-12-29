@@ -37,8 +37,13 @@ const { sections, home } = Astro.props;
     const href = linkHref(s.link, home);
     return (
       <section class="section">
-        <div class:list={['wrap', 'split', { reverse: s.imageSide === 'right' }]}>
-          {s.image?.asset && <Picture image={s.image} sizes="(min-width: 48rem) 50vw, 100vw" />}
+        <div class:list={['wrap', 'split', { reverse: s.imageSide === 'right', half: s.imageSize === 'half' }]}>
+          {s.image?.asset && (
+            <Picture
+              image={s.image}
+              sizes={s.imageSize === 'half' ? '(min-width: 48rem) 25vw, 50vw' : '(min-width: 48rem) 50vw, 100vw'}
+            />
+          )}
           <div class="prose">
             {s.heading && <h2>{s.heading}</h2>}
             <PortableText value={s.body ?? []} />

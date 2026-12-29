@@ -122,6 +122,19 @@ export const objects = [
           ],
         },
       }),
+      defineField({
+        name: 'imageSize',
+        title: 'Bildets størrelse',
+        type: 'string',
+        initialValue: 'full',
+        options: {
+          layout: 'radio',
+          list: [
+            { title: 'Full', value: 'full' },
+            { title: 'Halv', value: 'half' },
+          ],
+        },
+      }),
       link,
     ],
     preview: { select: { title: 'heading', media: 'image' }, prepare: (v) => ({ ...v, subtitle: 'Bilde og tekst' }) },

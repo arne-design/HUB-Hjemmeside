@@ -90,3 +90,5 @@ blockquote { margin: 0 0 2.5rem; font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-h
 .quotes ul,
 .quotes ol { display: contents; }
 .quotes li { display: block; margin: 0; padding: 0; }
+
+.split.half > img { display: block; width: 50%; margin-inline: auto; }

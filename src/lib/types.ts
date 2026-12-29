@@ -26,6 +26,7 @@ export type Section =
       body?: PortableTextBlock[];
       image?: SanityImage;
       imageSide?: 'left' | 'right';
+      imageSize?: 'full' | 'half';
       link?: Link;
     })
   | (Base & {
