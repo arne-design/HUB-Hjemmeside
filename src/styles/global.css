@@ -59,7 +59,9 @@ blockquote { margin: 0 0 2.5rem; font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-h
 .cards.few h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; }
 .cards p { margin-block: 0 1rem; }
 .cards:not(.few) > li > img { margin-inline: auto; }
+.cards:not(.few) > li { text-align: center; }
 .cards li ul { margin-block: 0 1rem; padding-left: 1.2rem; list-style: disc; }
+.cards:not(.few) li ul { padding-left: 0; list-style-position: inside; }
 .cards li li::marker { color: var(--gold); }
 .cards + .button { margin-top: 1.5rem; }
 
