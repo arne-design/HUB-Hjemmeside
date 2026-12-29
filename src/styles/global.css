@@ -114,3 +114,10 @@ blockquote { margin: 0 0 2.5rem; font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-h
 .quotes li { display: block; margin: 0; padding: 0; }
 
 .split.half > img { display: block; width: 50%; margin-inline: auto; }
+
+/* Er det store bildet alt som står på siden, fyller det flaten ned til bunnfeltet. */
+main:has(> .cover:last-child) { display: flex; flex-direction: column; background: var(--green); }
+@media (min-width: 48rem) and (orientation: landscape) {
+  .cover:last-child { position: relative; flex: 1; min-height: 35vw; }
+  .cover:last-child img { position: absolute; inset: 0; height: 100%; max-height: none; }
+}
